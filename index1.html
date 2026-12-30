@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم أبو العز | أصل المشاوي العربية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo, Tajawal & Aref Ruqaa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#121212',
+                            dark: '#181818',
+                            card: '#1e1e1e',
+                            gold: '#d4a259',
+                            goldLight: '#e5bc78',
+                            orange: '#d95d1e',
+                            orangeHover: '#b84b14',
+                            border: '#2c2c2c'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        ruqaa: ['Aref Ruqaa', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a259;
+        }
+        /* Hero Glow Effect */
+        .logo-glow {
+            box-shadow: 0 0 60px rgba(217, 93, 30, 0.25), 0 0 30px rgba(212, 162, 89, 0.2);
+            animation: floatLogo 6s ease-in-out infinite;
+        }
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        /* Hide scrollbar for category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-black text-white antialiased selection:bg-brand-gold selection:text-brand-black">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-brand-black/90 backdrop-blur-md border-b border-brand-border/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand Name -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-brand-gold group-hover:border-brand-orange transition-all duration-300 shadow-lg shadow-brand-gold/25 bg-brand-black shrink-0 flex items-center justify-center relative">
+                        <img src="4734.jpg" alt="شعار مطعم أبو العز" class="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center bg-[#121212] text-brand-gold">
+                            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="46" fill="#121212" stroke="#d4a259" stroke-width="4"/>
+                                <circle cx="50" cy="50" r="39" fill="none" stroke="#d95d1e" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                <path d="M25 68 Q35 55 40 70 Q50 50 60 70 Q65 55 75 68 Q50 82 25 68 Z" fill="#d95d1e"/>
+                                <text x="50" y="45" text-anchor="middle" fill="#ffffff" font-family="Aref Ruqaa, Cairo, serif" font-size="18" font-weight="bold">أبو العز</text>
+                                <text x="50" y="61" text-anchor="middle" fill="#d4a259" font-family="Cairo, sans-serif" font-size="9" font-weight="bold">للمشاوي</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold text-brand-gold leading-tight">مطعم أبو العز</span>
+                        <span class="block text-xs text-gray-400 font-tajawal">أصل المشاوي العربية</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                    <a href="#hero" class="text-white hover:text-brand-gold transition-colors">الرئيسية</a>
+                    <a href="#menu" class="text-gray-300 hover:text-brand-gold transition-colors">قائمة الطعام</a>
+                    <a href="#features" class="text-gray-300 hover:text-brand-gold transition-colors">لماذا أبو العز؟</a>
+                    <a href="#contact" class="text-gray-300 hover:text-brand-gold transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- Cart Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-brand-card hover:bg-brand-border border border-brand-gold/40 hover:border-brand-gold text-white px-4 py-2.5 rounded-xl transition-all duration-300 shadow-lg">
+                        <i class="fa-solid fa-bag-shopping text-brand-gold text-lg"></i>
+                        <span class="hidden sm:inline font-bold text-sm">السلة</span>
+                        <span id="header-cart-count" class="bg-brand-orange text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden py-12 lg:py-20 border-b border-brand-border/50">
+        <!-- Ambient Background Gradients -->
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-right order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 bg-brand-card border border-brand-gold/30 rounded-full px-4 py-1.5 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+                        <span class="text-xs sm:text-sm font-medium text-brand-gold">مفتوح الآن لاستقبال طلباتكم طوال اليوم</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+                        نكهة المشاوي على الفحم <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-gold to-brand-orange">كما يجب أن تكون</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-tajawal">
+                        في <strong>مطعم أبو العز</strong> نختار لكم أجود أنواع اللحوم البلدية الطازجة، متبلة بخلطاتنا السرية ومشوية بعناية على نار الفحم الهادئة لتصلكم ساخنة وشهية إلى باب منزلكم.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#menu" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-gradient-to-l from-brand-orange to-orange-600 hover:from-brand-orangeHover hover:to-orange-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-orange/25 transition-all duration-300 transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            <span>تصفح قائمة الطعام</span>
+                        </a>
+                        <button onclick="toggleCart()" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-brand-card hover:bg-brand-border border border-brand-gold/40 text-brand-gold font-bold px-8 py-4 rounded-xl transition-all duration-300">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span>عرض سلة الطلبات</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 mt-10 pt-8 border-t border-brand-border/60">
+                        <div>
+                            <p class="text-2xl font-black text-brand-gold">+15</p>
+                            <p class="text-xs text-gray-400">سنة خبرة في الشواء</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-black text-brand-orange">100%</p>
+                            <p class="text-xs text-gray-400">لحوم طازجة يومياً</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-black text-white">30 د</p>
+                            <p class="text-xs text-gray-400">متوسط وقت التوصيل</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Logo Image -->
+                <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                    <div class="relative w-full max-w-lg rounded-3xl overflow-hidden text-center shadow-2xl shadow-brand-orange/20 min-h-[340px] flex flex-col items-center justify-center p-10 sm:p-12">
+                        <!-- Background Food Images -->
+                        <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-1 opacity-55">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80" alt="مشاوي" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                            <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=500&q=80" alt="لحم مشوي" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" alt="ريش مشوية" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                            <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=500&q=80" alt="شيش طاووق" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                        </div>
+                        <!-- Dark Gradient Overlay for Readability -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black/95 via-brand-black/70 to-brand-black/60"></div>
+
+                        <!-- Text Content -->
+                        <div class="relative z-10">
+                            <p class="font-ruqaa text-4xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-l from-brand-gold via-amber-200 to-brand-orange leading-snug mb-4 py-2 drop-shadow-lg">
+                                الطعم الأصيل... <br>من الجمر إلى باب بيتك
+                            </p>
+                            <p class="text-gray-200 text-base sm:text-lg font-tajawal leading-relaxed drop-shadow">
+                                مشاوي أبو العز، نكهة تليق بجمعتكم وتُرضي ذوقكم
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-brand-gold font-bold text-sm tracking-wider uppercase">شهية وطازجة</span>
+                <h2 class="text-3xl sm:text-4xl font-black mt-2 mb-4">قائمة الطعام</h2>
+                <p class="text-gray-400 font-tajawal">اختر ما تشتهيه من تشكيلتنا الفاخرة من المشاوي، السندويشات، والمقبلات الشامية الأصيلة.</p>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto no-scrollbar pb-4 mb-10" id="category-filters">
+                <button data-category="all" class="filter-btn active shrink-0 px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 bg-brand-gold text-brand-black shadow-lg shadow-brand-gold/20">
+                    الكل
+                </button>
+                <button data-category="grills" class="filter-btn shrink-0 px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 bg-brand-card text-gray-300 hover:text-white border border-brand-border hover:border-brand-gold/50">
+                    <i class="fa-solid fa-fire ml-1.5 text-brand-orange"></i> المشاوي
+                </button>
+                <button data-category="sandwiches" class="filter-btn shrink-0 px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 bg-brand-card text-gray-300 hover:text-white border border-brand-border hover:border-brand-gold/50">
+                    <i class="fa-solid fa-burger ml-1.5 text-brand-gold"></i> السندويش والوجبات
+                </button>
+                <button data-category="appetizers" class="filter-btn shrink-0 px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 bg-brand-card text-gray-300 hover:text-white border border-brand-border hover:border-brand-gold/50">
+                    <i class="fa-solid fa-bowl-food ml-1.5 text-green-500"></i> المقبلات والسلطات
+                </button>
+                <button data-category="drinks" class="filter-btn shrink-0 px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 bg-brand-card text-gray-300 hover:text-white border border-brand-border hover:border-brand-gold/50">
+                    <i class="fa-solid fa-glass-water ml-1.5 text-sky-400"></i> المشروبات
+                </button>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Menu items will be injected dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-brand-dark border-y border-brand-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-brand-card border border-brand-border p-8 rounded-2xl text-center hover:border-brand-gold/40 transition-colors">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">شواء على الفحم الطبيعي</h3>
+                    <p class="text-gray-400 text-sm font-tajawal leading-relaxed">نحافظ على النكهة الدخانية الأصيلة باستخدام أجود أنواع الفحم الطبيعي في كل طلب.</p>
+                </div>
+
+                <div class="bg-brand-card border border-brand-border p-8 rounded-2xl text-center hover:border-brand-gold/40 transition-colors">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-brand-gold/15 text-brand-gold flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">جودة ونظافة فائقة</h3>
+                    <p class="text-gray-400 text-sm font-tajawal leading-relaxed">نلتزم بأعلى معايير النظافة والجودة في اختيار اللحوم والخضار وتحضير الوجبات.</p>
+                </div>
+
+                <div class="bg-brand-card border border-brand-border p-8 rounded-2xl text-center hover:border-brand-gold/40 transition-colors">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">توصيل سريع وساخن</h3>
+                    <p class="text-gray-400 text-sm font-tajawal leading-relaxed">تغليف حراري خاص يحفظ حرارة وطراوة المشاوي لتصلكم وكأنها خرجت للتو من المنقل.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-black pt-16 pb-8 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-brand-border/60">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-brand-gold shadow-lg shadow-brand-gold/20 bg-brand-black shrink-0 flex items-center justify-center relative">
+                            <img src="4734.jpg" alt="مطعم أبو العز" class="w-full h-full object-cover scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="hidden w-full h-full items-center justify-center bg-[#121212] text-brand-gold">
+                                <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="50" cy="50" r="46" fill="#121212" stroke="#d4a259" stroke-width="4"/>
+                                    <circle cx="50" cy="50" r="39" fill="none" stroke="#d95d1e" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                    <path d="M25 68 Q35 55 40 70 Q50 50 60 70 Q65 55 75 68 Q50 82 25 68 Z" fill="#d95d1e"/>
+                                    <text x="50" y="45" text-anchor="middle" fill="#ffffff" font-family="Aref Ruqaa, Cairo, serif" font-size="18" font-weight="bold">أبو العز</text>
+                                    <text x="50" y="61" text-anchor="middle" fill="#d4a259" font-family="Cairo, sans-serif" font-size="9" font-weight="bold">للمشاوي</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-black text-brand-gold">مطعم أبو العز</h4>
+                            <p class="text-xs text-gray-400">للمشاوي العربية الفاخرة</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm font-tajawal leading-relaxed">
+                        وجهتكم الأولى لعشاق المشاوي العربية الأصيلة. طعم لا يُنسى وجودة لا تقبل المساومة.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#hero" class="hover:text-brand-gold transition-colors">الرئيسية</a></li>
+                        <li><a href="#menu" class="hover:text-brand-gold transition-colors">قائمة الطعام</a></li>
+                        <li><a href="#features" class="hover:text-brand-gold transition-colors">مميزاتنا</a></li>
+                        <li><button onclick="toggleCart()" class="hover:text-brand-gold transition-colors">سلة الطلبات</button></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Hours -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-4">التواصل وأوقات العمل</h4>
+                    <ul class="space-y-3 text-sm text-gray-400 font-tajawal">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-clock text-brand-gold w-5 text-center"></i>
+                            <span>يومياً من 12:00 ظهراً حتى 12:30 منتصف الليل</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-orange w-5 text-center"></i>
+                            <span dir="ltr">0939837379</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-gold w-5 text-center"></i>
+                            <span>مناطق التوصيل: الحولة</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© <span id="current-year"></span> مطعم أبو العز. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-4 text-base">
+                    <a href="#" class="text-gray-400 hover:text-brand-gold transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-gold transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-brand-gold transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Cart Button -->
+    <button onclick="toggleCart()" id="floating-cart-btn" class="fixed bottom-5 left-5 z-30 md:hidden flex items-center gap-2 bg-brand-orange text-white font-bold px-5 py-3.5 rounded-full shadow-2xl shadow-brand-orange/40 hover:scale-105 transition-transform">
+        <i class="fa-solid fa-bag-shopping text-lg"></i>
+        <span>السلة</span>
+        <span id="floating-cart-count" class="bg-brand-black text-brand-gold text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+    </button>
+
+    <!-- Cart Sidebar / Drawer -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300 opacity-0"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-brand-dark border-r border-brand-border z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-brand-border flex items-center justify-between bg-brand-black/50">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bag-shopping text-brand-gold text-xl"></i>
+                <h3 class="text-xl font-bold">سلة الطلبات</h3>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-lg bg-brand-card hover:bg-brand-border text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Body (Cart Items) -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Empty state or items will be rendered here -->
+        </div>
+
+        <!-- Drawer Footer (Totals & Checkout Button) -->
+        <div class="p-5 border-t border-brand-border bg-brand-black/80 space-y-4">
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between text-gray-400">
+                    <span>المجموع الفرعي:</span>
+                    <span id="cart-subtotal" class="font-bold text-white">0 ل.س</span>
+                </div>
+                <div class="flex justify-between text-gray-400">
+                    <span>رسوم التوصيل:</span>
+                    <span id="cart-delivery" class="font-bold text-brand-gold">150 ل.س</span>
+                </div>
+                <div class="flex justify-between text-lg font-black pt-2 border-t border-brand-border">
+                    <span>المجموع الكلي:</span>
+                    <span id="cart-total" class="text-brand-orange">0 ل.س</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" id="checkout-btn" disabled class="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-l from-brand-orange to-orange-600 hover:from-brand-orangeHover hover:to-orange-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-lg shadow-brand-orange/20 flex items-center justify-center gap-2">
+                <span>إتمام الطلب الآن</span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-brand-dark border border-brand-border rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-5 border-b border-brand-border flex items-center justify-between sticky top-0 bg-brand-dark z-10">
+                <h3 class="text-xl font-bold text-brand-gold">إتمام الطلب</h3>
+                <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg bg-brand-card hover:bg-brand-border text-gray-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" onsubmit="submitOrder(event)" class="p-6 space-y-4">
+                <!-- Delivery Type Toggle -->
+                <div>
+                    <label class="block text-sm font-bold mb-2">طريقة الاستلام</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="orderType" value="delivery" checked onchange="updateOrderType()" class="peer sr-only">
+                            <div class="text-center py-3 rounded-xl border border-brand-border bg-brand-card peer-checked:border-brand-gold peer-checked:bg-brand-gold/10 peer-checked:text-brand-gold font-bold text-sm transition-all">
+                                <i class="fa-solid fa-motorcycle ml-1.5"></i> توصيل للمنزل
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="orderType" value="pickup" onchange="updateOrderType()" class="peer sr-only">
+                            <div class="text-center py-3 rounded-xl border border-brand-border bg-brand-card peer-checked:border-brand-gold peer-checked:bg-brand-gold/10 peer-checked:text-brand-gold font-bold text-sm transition-all">
+                                <i class="fa-solid fa-store ml-1.5"></i> استلام من المطعم
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-1.5">الاسم الكامل *</label>
+                    <input type="text" id="cust-name" required placeholder="مثال: محمد العلي" class="w-full bg-brand-card border border-brand-border focus:border-brand-gold rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-1.5">رقم الهاتف *</label>
+                    <input type="tel" id="cust-phone" required placeholder="09XX XXX XXX" class="w-full bg-brand-card border border-brand-border focus:border-brand-gold rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors" dir="ltr">
+                </div>
+
+                <div id="address-field-wrapper">
+                    <label class="block text-sm font-semibold text-gray-300 mb-1.5">العنوان بالتفصيل *</label>
+                    <input type="text" id="cust-address" required placeholder="المنطقة، الشارع، البناء، الطابق..." class="w-full bg-brand-card border border-brand-border focus:border-brand-gold rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-300 mb-1.5">ملاحظات إضافية (اختياري)</label>
+                    <textarea id="cust-notes" rows="2" placeholder="مثال: زيادة ثوم، بدون بصل، الشواء جيد..." class="w-full bg-brand-card border border-brand-border focus:border-brand-gold rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors resize-none"></textarea>
+                </div>
+
+                <!-- Summary Box -->
+                <div class="bg-brand-black/60 border border-brand-border rounded-xl p-4 text-sm space-y-1.5">
+                    <div class="flex justify-between text-gray-400">
+                        <span>عدد الأصناف:</span>
+                        <span id="modal-items-count" class="text-white font-bold">0</span>
+                    </div>
+                    <div class="flex justify-between text-base font-black text-brand-gold pt-1 border-t border-brand-border">
+                        <span>المبلغ الإجمالي:</span>
+                        <span id="modal-total">0 ل.س</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-l from-brand-orange to-orange-600 hover:from-brand-orangeHover hover:to-orange-700 transition-all shadow-lg shadow-brand-orange/25">
+                    <i class="fa-brands fa-whatsapp ml-1.5 text-lg"></i> تأكيد وإرسال الطلب عبر واتساب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Confirmation Modal -->
+    <div id="success-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-brand-dark border border-brand-gold/40 rounded-2xl w-full max-w-md p-8 text-center shadow-2xl">
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-4xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-black text-white mb-2">تم استلام طلبك بنجاح!</h3>
+            <p class="text-gray-400 text-sm mb-5 font-tajawal">شكراً لطلبك من مطعم أبو العز. تم إرسال طلبك إلى المطبخ وسنبدأ بتجهيزه فوراً.</p>
+
+            <div class="bg-brand-black border border-brand-border rounded-xl p-4 mb-6 text-sm space-y-2 text-right">
+                <div class="flex justify-between">
+                    <span class="text-gray-400">رقم الطلب:</span>
+                    <span id="conf-order-id" class="font-bold text-brand-gold">#AE-1024</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">الاسم:</span>
+                    <span id="conf-name" class="text-white font-semibold"></span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-400">طريقة الاستلام:</span>
+                    <span id="conf-type" class="text-white font-semibold"></span>
+                </div>
+                <div class="flex justify-between border-t border-brand-border pt-2">
+                    <span class="text-gray-400">الإجمالي:</span>
+                    <span id="conf-total" class="font-black text-brand-orange"></span>
+                </div>
+            </div>
+
+            <button onclick="closeSuccessModal()" class="w-full py-3 rounded-xl font-bold bg-brand-gold text-brand-black hover:bg-brand-goldLight transition-colors">
+                العودة إلى القائمة
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-[80] hidden items-center gap-2 bg-brand-card border border-brand-gold/60 text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-bold transition-all">
+        <i class="fa-solid fa-circle-check text-brand-gold"></i>
+        <span id="toast-message">تمت الإضافة إلى السلة</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Menu Data (New Syrian Lira prices)
+        const menuItems = [
+            // Grills (المشاوي)
+            {
+                id: 1,
+                category: 'grills',
+                name: 'مشاوي مشكلة أبو العز',
+                description: 'تشكيلة فاخرة من الكباب الحلبي، الشيش طاووق، وأوصال اللحم المشوية على الفحم مع الخضار المشوية والخبز المحمص.',
+                price: 1450,
+                badge: 'الأكثر طلباً',
+                icon: 'fa-fire-flame-curved',
+                accent: 'from-brand-orange/25 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                category: 'grills',
+                name: 'كباب حلبي',
+                description: 'أسياخ لحم غنم مفروم طازج متبل بالبقدونس والبهارات الحلبية الأصيلة، مشوي بعناية على نار الفحم.',
+                price: 1200,
+                badge: 'مميز',
+                icon: 'fa-fire',
+                accent: 'from-amber-600/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                category: 'grills',
+                name: 'شيش طاووق',
+                description: 'مكعبات صدور الدجاج الطرية المتبلة بالثوم والليمون والبهارات الخاصة مع فليفلة مشوية وكريم ثوم.',
+                price: 1050,
+                badge: '',
+                icon: 'fa-drumstick-bite',
+                accent: 'from-brand-gold/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                category: 'grills',
+                name: 'أوصال لحم',
+                description: 'قطع لحم غنم بلدي طرية متبلة بالزيت والفلفل الأسود ومشوية لتبقى عصارية ولذيذة.',
+                price: 1350,
+                badge: '',
+                icon: 'fa-bacon',
+                accent: 'from-red-700/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                category: 'grills',
+                name: 'ريش غنم',
+                description: 'ريش غنم فاخرة مشوية على الفحم بخلطة أبو العز الخاصة، تقدم مع بندورة وبصل مشوي.',
+                price: 1650,
+                badge: 'فاخر',
+                icon: 'fa-crown',
+                accent: 'from-brand-gold/25 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80'
+            },
+            // Sandwiches & Meals (السندويش والوجبات)
+            {
+                id: 6,
+                category: 'sandwiches',
+                name: 'سندويش شيش طاووق',
+                description: 'شيش طاووق مشوي على الفحم مع كريم الثوم، مخلل خيار، وخس طازج بخبز صاج محمص.',
+                price: 380,
+                badge: '',
+                icon: 'fa-burger',
+                accent: 'from-brand-orange/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 7,
+                category: 'sandwiches',
+                name: 'سندويش كباب',
+                description: 'سيخ كباب حلبي طازج مع حمص، بقدونس، بصل، وسماق ملفوف بخبز طازج.',
+                price: 420,
+                badge: '',
+                icon: 'fa-hotdog',
+                accent: 'from-amber-700/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 8,
+                category: 'sandwiches',
+                name: 'وجبة شيش عربي',
+                description: 'قطع شيش عربي محمصة ومقطعة تقدم مع بطاطا مقلية، كريم ثوم، مخلل، وسلطة كول سلو.',
+                price: 680,
+                badge: 'الأكثر مبيعاً',
+                icon: 'fa-utensils',
+                accent: 'from-brand-gold/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1633321702518-7feccafb94d5?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 9,
+                category: 'sandwiches',
+                name: 'وجبة كباب عربي',
+                description: 'سندويش كباب مقطع بالخبز العربي المحمص بالسمنة والبهارات، يقدم مع بطاطا مقلية وحمص.',
+                price: 750,
+                badge: '',
+                icon: 'fa-plate-wheat',
+                accent: 'from-brand-orange/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=600&q=80'
+            },
+            // Appetizers & Salads (المقبلات والسلطات)
+            {
+                id: 10,
+                category: 'appetizers',
+                name: 'حمص بالطحينة',
+                description: 'حمص ناعم كريمي محضر بالطحينة البلدية وعصير الليمون ومزين بزيت الزيتون البكر.',
+                price: 250,
+                badge: '',
+                icon: 'fa-bowl-food',
+                accent: 'from-yellow-600/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 11,
+                category: 'appetizers',
+                name: 'متبل باذنجان',
+                description: 'باذنجان مشوي على الفحم مهروس مع الطحينة واللبن والثوم وزيت الزيتون.',
+                price: 260,
+                badge: '',
+                icon: 'fa-bowl-rice',
+                accent: 'from-purple-600/15 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 12,
+                category: 'appetizers',
+                name: 'فتوش',
+                description: 'سلطة شامية منعشة من الخضار الطازجة مع دبس الرمان، السماق، والخبز المقلي المقرمش.',
+                price: 240,
+                badge: '',
+                icon: 'fa-leaf',
+                accent: 'from-emerald-600/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 13,
+                category: 'appetizers',
+                name: 'تبولة',
+                description: 'بقدونس مفروم ناعم مع برغل، بندورة، نعناع طازج، ليمون وزيت زيتون.',
+                price: 240,
+                badge: '',
+                icon: 'fa-seedling',
+                accent: 'from-green-600/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 14,
+                category: 'appetizers',
+                name: 'بطاطا مقلية',
+                description: 'أصابع بطاطا ذهبية مقرمشة تقدم ساخنة مع كاتشب وكريم ثوم.',
+                price: 220,
+                badge: '',
+                icon: 'fa-bacon',
+                accent: 'from-amber-500/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 15,
+                category: 'appetizers',
+                name: 'كبة مقلية (4 قطع)',
+                description: 'كبة شامية مقرمشة محشوة باللحم المفروم والبصل والجوز مع بهارات الكبة الأصيلة.',
+                price: 450,
+                badge: 'مقرمش',
+                icon: 'fa-cookie',
+                accent: 'from-orange-700/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80'
+            },
+            // Drinks (المشروبات)
+            {
+                id: 16,
+                category: 'drinks',
+                name: 'عيران',
+                description: 'لبن عيران بارد ومنعش برشة نعناع خفيفة، الرفيق المثالي للمشاوي.',
+                price: 120,
+                badge: '',
+                icon: 'fa-mug-saucer',
+                accent: 'from-sky-400/15 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 17,
+                category: 'drinks',
+                name: 'بيبسي',
+                description: 'مشروب غازي بارد ومنعش (330 مل).',
+                price: 120,
+                badge: '',
+                icon: 'fa-bottle-water',
+                accent: 'from-blue-600/20 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 18,
+                category: 'drinks',
+                name: 'عصير برتقال طبيعي',
+                description: 'عصير برتقال طازج معصور للتو بدون سكر مضاف.',
+                price: 200,
+                badge: 'طازج',
+                icon: 'fa-wine-glass',
+                accent: 'from-orange-500/25 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 19,
+                category: 'drinks',
+                name: 'ماء',
+                description: 'عبوة مياه معدنية باردة (500 مل).',
+                price: 60,
+                badge: '',
+                icon: 'fa-glass-water',
+                accent: 'from-cyan-500/15 to-brand-card',
+                image: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        const DELIVERY_FEE = 150;
+        let cart = [];
+        let currentCategory = 'all';
+
+        // Format currency in New Syrian Pounds
+        function formatPrice(amount) {
+            return amount.toLocaleString('en-US') + ' ل.س';
+        }
+
+        // Render Menu Items
+        function renderMenu(category = 'all') {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all' ? menuItems : menuItems.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="group bg-brand-card border border-brand-border hover:border-brand-gold/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/40">
+                    <div>
+                        <!-- Item Image Header -->
+                        <div class="relative h-48 bg-gradient-to-br ${item.accent} overflow-hidden border-b border-brand-border/50">
+                            <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full items-center justify-center text-4xl text-brand-gold">
+                                <i class="fa-solid ${item.icon}"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card/90 via-transparent to-transparent"></div>
+                            ${item.badge ? `<span class="absolute top-3 right-3 bg-brand-orange text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">${item.badge}</span>` : ''}
+                        </div>
+
+                        <!-- Item Details -->
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-white group-hover:text-brand-gold transition-colors mb-2">${item.name}</h3>
+                            <p class="text-gray-400 text-sm font-tajawal leading-relaxed line-clamp-3">${item.description}</p>
+                        </div>
+                    </div>
+
+                    <!-- Price & Add Button -->
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+                        <span class="text-lg font-black text-brand-gold">${formatPrice(item.price)}</span>
+                        <button onclick="addToCart(${item.id})" class="flex items-center gap-2 bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm px-4 py-2.5 rounded-xl transition-all duration-200 active:scale-95 shadow-lg shadow-brand-orange/20">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>أضف إلى السلة</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Setup Category Filters
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-brand-gold', 'text-brand-black', 'shadow-lg', 'shadow-brand-gold/20');
+                    b.classList.add('bg-brand-card', 'text-gray-300', 'border', 'border-brand-border');
+                });
+                btn.classList.add('bg-brand-gold', 'text-brand-black', 'shadow-lg', 'shadow-brand-gold/20');
+                btn.classList.remove('bg-brand-card', 'text-gray-300', 'border', 'border-brand-border');
+
+                currentCategory = btn.dataset.category;
+                renderMenu(currentCategory);
+            });
+        });
+
+        // Add Item to Cart
+        function addToCart(id) {
+            const product = menuItems.find(item => item.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        // Change Quantity
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        // Remove Item
+        function removeItem(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        // Calculate Totals
+        function getCartTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const delivery = cart.length > 0 ? DELIVERY_FEE : 0;
+            return { subtotal, delivery, total: subtotal + delivery, totalItems };
+        }
+
+        // Update Cart UI
+        function updateCartUI() {
+            const { subtotal, delivery, total, totalItems } = getCartTotals();
+
+            document.getElementById('header-cart-count').textContent = totalItems;
+            document.getElementById('floating-cart-count').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-gray-500 py-12">
+                        <div class="w-20 h-20 rounded-full bg-brand-card flex items-center justify-center mb-4 text-3xl text-brand-gold/40">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <p class="font-bold text-lg text-gray-300 mb-1">السلة فارغة حالياً</p>
+                        <p class="text-sm font-tajawal">أضف بعض المشاوي الشهية لتبدأ طلبك</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-brand-card border border-brand-border rounded-xl p-4 flex items-center justify-between gap-3">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-sm text-white truncate">${item.name}</h4>
+                            <p class="text-brand-gold text-sm font-bold mt-1">${formatPrice(item.price * item.qty)}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-center bg-brand-black border border-brand-border rounded-lg">
+                                <button onclick="changeQty(${item.id}, -1)" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-brand-orange transition-colors">
+                                    <i class="fa-solid fa-minus text-xs"></i>
+                                </button>
+                                <span class="w-7 text-center text-sm font-bold">${item.qty}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="w-8 h-8 flex items-center justify-center text-gray-300 hover:text-brand-gold transition-colors">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                            <button onclick="removeItem(${item.id})" class="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors" title="حذف">
+                                <i class="fa-solid fa-trash text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                checkoutBtn.disabled = false;
+            }
+
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('cart-delivery').textContent = formatPrice(delivery);
+            document.getElementById('cart-total').textContent = formatPrice(total);
+        }
+
+        // Toggle Cart Drawer
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const isOpen = !drawer.classList.contains('-translate-x-full');
+
+            if (isOpen) {
+                drawer.classList.add('-translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            } else {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                }, 10);
+            }
+        }
+
+        // Checkout Modal Functions
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            toggleCart(); // Close drawer
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateOrderType();
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateOrderType() {
+            const orderType = document.querySelector('input[name="orderType"]:checked').value;
+            const addressWrapper = document.getElementById('address-field-wrapper');
+            const addressInput = document.getElementById('cust-address');
+            const { subtotal, totalItems } = getCartTotals();
+
+            if (orderType === 'delivery') {
+                addressWrapper.classList.remove('hidden');
+                addressInput.required = true;
+                document.getElementById('modal-total').textContent = formatPrice(subtotal + DELIVERY_FEE);
+            } else {
+                addressWrapper.classList.add('hidden');
+                addressInput.required = false;
+                document.getElementById('modal-total').textContent = formatPrice(subtotal);
+            }
+            document.getElementById('modal-items-count').textContent = totalItems;
+        }
+
+        // Submit Order & Send to WhatsApp
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const notes = document.getElementById('cust-notes').value.trim();
+            const orderType = document.querySelector('input[name="orderType"]:checked').value;
+            const { subtotal } = getCartTotals();
+            const finalTotal = orderType === 'delivery' ? subtotal + DELIVERY_FEE : subtotal;
+            const randomOrderId = '#AE-' + Math.floor(1000 + Math.random() * 9000);
+
+            // Build WhatsApp Message
+            let message = `مرحباً مطعم أبو العز، أود تأكيد طلب جديد:\n`;
+            message += `رقم الطلب: ${randomOrderId}\n`;
+            message += `الاسم: ${name}\n`;
+            message += `رقم الهاتف: ${phone}\n`;
+            message += `طريقة الاستلام: ${orderType === 'delivery' ? 'توصيل للمنزل' : 'استلام من المطعم'}\n`;
+            if (orderType === 'delivery' && address) {
+                message += `العنوان: ${address}\n`;
+            }
+            if (notes) {
+                message += `ملاحظات: ${notes}\n`;
+            }
+            message += `\n*تفاصيل الطلب:*\n`;
+            cart.forEach(item => {
+                message += `- ${item.name} × ${item.qty} = ${formatPrice(item.price * item.qty)}\n`;
+            });
+            message += `\nالمجموع الفرعي: ${formatPrice(subtotal)}\n`;
+            if (orderType === 'delivery') {
+                message += `رسوم التوصيل: ${formatPrice(DELIVERY_FEE)}\n`;
+            }
+            message += `*الإجمالي النهائي: ${formatPrice(finalTotal)}*`;
+
+            const whatsappUrl = `https://wa.me/963939837379?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+
+            document.getElementById('conf-order-id').textContent = randomOrderId;
+            document.getElementById('conf-name').textContent = name;
+            document.getElementById('conf-type').textContent = orderType === 'delivery' ? 'توصيل للمنزل' : 'استلام من المطعم';
+            document.getElementById('conf-total').textContent = formatPrice(finalTotal);
+
+            closeCheckoutModal();
+            const successModal = document.getElementById('success-modal');
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+
+            // Reset cart and form
+            cart = [];
+            updateCartUI();
+            document.getElementById('checkout-form').reset();
+        }
+
+        function closeSuccessModal() {
+            const successModal = document.getElementById('success-modal');
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2200);
+        }
+
+        // Initialize on Load
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        renderMenu('all');
+        updateCartUI();
+    </script>
+</body>
+</html>
